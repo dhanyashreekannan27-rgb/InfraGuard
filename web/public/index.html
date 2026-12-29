@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>InfraGuard - Daily Quotes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .card {
+            background: white;
+            color: #222;
+            max-width: 550px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 18px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        #quote {
+            font-size: 22px;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>InfraGuard</h1>
+    <p>Microservices Quote Application</p>
+
+    <div class="card">
+        <h2>Daily Inspiration</h2>
+        <p id="quote">Loading quote...</p>
+        <button onclick="getQuote()">New Quote</button>
+    </div>
+
+    <script>
+        async function getQuote() {
+            try {
+                const response = await fetch("/api/quote");
+                const data = await response.json();
+                document.getElementById("quote").textContent =
+                    data.quote || data.message;
+            } catch (error) {
+                document.getElementById("quote").textContent =
+                    "Unable to load quote.";
+            }
+        }
+
+        getQuote();
+    </script>
+</body>
+</html>
