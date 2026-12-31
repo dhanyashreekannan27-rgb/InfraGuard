@@ -1,73 +1,240 @@
+\# InfraGuard - Docker Microservices with PostgreSQL
 
-# InfraGuard - Docker Microservices
 
-## Project Overview
-InfraGuard is a beginner-friendly microservices project built using Node.js, Express and Docker.
 
-It contains two independent services:
+\## Project Overview
 
-1. quotes-api: Returns random inspirational quotes in JSON format.
-2. web: Displays quotes fetched from the Quotes API.
 
-## Architecture
+
+InfraGuard is a microservices project built using Node.js, Express.js, Docker and PostgreSQL.
+
+
+
+It contains three services:
+
+
+
+1\. \*\*Web:\*\* Displays inspirational quotes and allows users to add new quotes.
+
+2\. \*\*Quotes API:\*\* Retrieves and stores quotes.
+
+3\. \*\*PostgreSQL:\*\* Stores quotes permanently.
+
+
+
+\## Architecture
+
+
 
 Browser
-   |
-   v
+
+&#x20;  |
+
+&#x20;  v
+
 Web Service (Port 3000)
-   |
-   v
-Docker Network (infraguard)
-   |
-   v
+
+&#x20;  |
+
+&#x20;  v
+
 Quotes API (Port 5000)
 
-## Technologies Used
-- Node.js
-- Express.js
-- Docker
-- Docker Bridge Networking
-- Git and GitHub
-- HTML and CSS
+&#x20;  |
 
-## Environment Variable
-QUOTES_URL=http://quotes-api:5000/quote
+&#x20;  v
 
-## Docker Commands
+PostgreSQL Database (Port 5432)
 
-Build images:
+&#x20;  |
 
-docker build -t infraguard-quotes-api ./quotes-api
+&#x20;  v
 
-docker build -t infraguard-web ./web
+Docker Named Volume
 
-Create network:
 
-docker network create infraguard
 
-Run API:
+\## Technologies Used
 
-docker run -d --name quotes-api --network infraguard -p 5000:5000 infraguard-quotes-api
 
-Run Web:
 
-docker run -d --name infraguard-web --network infraguard -p 3002:3000 -e QUOTES_URL=http://quotes-api:5000/quote infraguard-web
+\- Node.js
 
-## Testing
+\- Express.js
 
-Web Application:
-http://localhost:3002
+\- PostgreSQL
 
-API:
-http://localhost:5000/quote
+\- Docker
 
-Health Check:
-http://localhost:5000/health
+\- Docker Compose
 
-## Learning Outcomes
-- Understanding microservices architecture
-- Creating Dockerfiles
-- Building Docker images
-- Connecting containers through Docker networking
-- Using environment variables
-- Managing source code with Git and GitHub
+\- HTML, CSS and JavaScript
+
+\- Git and GitHub
+
+
+
+\## Features
+
+
+
+\- Displays random inspirational quotes.
+
+\- Allows users to add their own quotes.
+
+\- Stores quotes in PostgreSQL.
+
+\- Automatically inserts default quotes when the database is empty.
+
+\- Database healthcheck.
+
+\- Docker named volume for persistent storage.
+
+\- Environment variables for database configuration.
+
+
+
+\## Environment Configuration
+
+
+
+Create a `.env` file in the project root.
+
+
+
+DB\_NAME=quotesdb
+
+DB\_USER=quotesuser
+
+DB\_PASSWORD=your\_secure\_password
+
+
+
+The `.env` file is excluded from Git. Use `.env.example` as a template.
+
+
+
+\## Docker Commands
+
+
+
+Build and start all services:
+
+
+
+```bash
+
+docker compose up --build
+
+```
+
+
+
+Start in background:
+
+
+
+```bash
+
+docker compose up -d
+
+```
+
+
+
+Check services:
+
+
+
+```bash
+
+docker compose ps
+
+```
+
+
+
+View logs:
+
+
+
+```bash
+
+docker compose logs
+
+```
+
+
+
+Stop services:
+
+
+
+```bash
+
+docker compose down
+
+```
+
+
+
+\## Application URLs
+
+
+
+\- Web: http://localhost:3000
+
+\- Quotes API: http://localhost:5000/quote
+
+\- Health Check: http://localhost:5000/health
+
+
+
+\## API Endpoints
+
+
+
+\- GET /quote - Retrieves a random quote.
+
+\- POST /quote - Adds a new quote.
+
+\- GET /health - Checks API and database connectivity.
+
+
+
+\## Testing
+
+
+
+\- All three services started successfully.
+
+\- PostgreSQL healthcheck passed.
+
+\- Custom quote added successfully.
+
+\- Database persistence verified after restarting containers.
+
+\- All services verified using Docker Compose.
+
+
+
+\## Learning Outcomes
+
+
+
+\- Understanding microservices architecture.
+
+\- Using Docker Compose.
+
+\- Integrating PostgreSQL with Node.js.
+
+\- Creating REST API endpoints.
+
+\- Configuring environment variables.
+
+\- Implementing database healthchecks.
+
+\- Understanding Docker volumes and data persistence.
+
+\- Managing projects using Git and GitHub.
+

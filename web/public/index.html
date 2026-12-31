@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,16 +8,18 @@
             background: linear-gradient(135deg, #141e30, #243b55);
             color: white;
             text-align: center;
-            padding: 100px 20px;
+            padding: 70px 20px;
         }
+
         .card {
             background: white;
             color: #222;
             max-width: 550px;
             margin: auto;
-            padding: 40px;
+            padding: 35px;
             border-radius: 18px;
         }
+
         button {
             background: #2563eb;
             color: white;
@@ -26,21 +27,55 @@
             border: none;
             border-radius: 8px;
             cursor: pointer;
+            margin: 8px;
         }
+
+        input {
+            width: 85%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin: 10px;
+        }
+
         #quote {
             font-size: 22px;
             margin: 30px 0;
         }
+
+        #message {
+            color: green;
+            font-weight: bold;
+        }
     </style>
 </head>
+
 <body>
     <h1>InfraGuard</h1>
     <p>Microservices Quote Application</p>
 
     <div class="card">
         <h2>Daily Inspiration</h2>
+
         <p id="quote">Loading quote...</p>
+
         <button onclick="getQuote()">New Quote</button>
+
+        <hr>
+
+        <h2>Add Your Own Quote</h2>
+
+        <input
+            type="text"
+            id="newQuote"
+            placeholder="Enter your inspiring quote"
+        >
+
+        <br>
+
+        <button onclick="addQuote()">Add Quote</button>
+
+        <p id="message"></p>
     </div>
 
     <script>
@@ -48,11 +83,50 @@
             try {
                 const response = await fetch("/api/quote");
                 const data = await response.json();
+
                 document.getElementById("quote").textContent =
                     data.quote || data.message;
             } catch (error) {
                 document.getElementById("quote").textContent =
                     "Unable to load quote.";
+            }
+        }
+
+        async function addQuote() {
+            const input = document.getElementById("newQuote");
+            const message = document.getElementById("message");
+
+            const quote = input.value.trim();
+
+            if (!quote) {
+                message.style.color = "red";
+                message.textContent = "Please enter a quote.";
+                return;
+            }
+
+            try {
+                const response = await fetch("/api/quote", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ quote })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    message.style.color = "green";
+                    message.textContent = "Quote added successfully!";
+                    input.value = "";
+                    getQuote();
+                } else {
+                    message.style.color = "red";
+                    message.textContent = data.message;
+                }
+            } catch (error) {
+                message.style.color = "red";
+                message.textContent = "Unable to add quote.";
             }
         }
 
